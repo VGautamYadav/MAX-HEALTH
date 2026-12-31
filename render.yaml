@@ -1,0 +1,14 @@
+# Demo only. SQLite data on the free instance resets on redeploy or restart.
+services:
+  - type: web
+    name: max-health-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24.14.0"
+      - key: PORTAL_DB
+        value: /tmp/max-health.db
